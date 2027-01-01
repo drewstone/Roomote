@@ -30,6 +30,7 @@ import {
   spawnBlaxelWorker,
   spawnBoxWorker,
   spawnAzureWorker,
+  spawnTangleWorker,
   spawnModalWorker,
 } from './compute-providers';
 
@@ -428,6 +429,38 @@ export class RoomoteController extends BaseController {
           azureClientSecret: resolvedEnv.AZURE_CLIENT_SECRET,
           azureSize: resolvedEnv.AZURE_SANDBOX_SIZE,
           azureTimeoutMs: timeoutMs,
+          localTarballPath: this.localWorkerReleasePath,
+        });
+        return;
+      }
+      case 'tangle': {
+        const tangleApiKey = resolvedEnv.TANGLE_API_KEY;
+        if (!tangleApiKey) {
+          throw new Error('TANGLE_API_KEY is required to spawn Tangle workers');
+        }
+
+        const configuredTimeoutMs = Number(
+          resolvedEnv.TANGLE_SANDBOX_TIMEOUT_MS,
+        );
+        const tangleTimeoutMs =
+          Number.isFinite(configuredTimeoutMs) && configuredTimeoutMs > 0
+            ? Math.min(timeoutMs, configuredTimeoutMs)
+            : timeoutMs;
+        const runtime = resolvedEnv.TANGLE_SANDBOX_RUNTIME;
+
+        await spawnTangleWorker(taskRun, authToken, {
+          credentialEgress: this.credentialEgress,
+          deploymentSlug,
+          tangleApiKey,
+          tangleBaseUrl: resolvedEnv.TANGLE_SANDBOX_BASE_URL,
+          tangleImage: resolvedEnv.TANGLE_SANDBOX_IMAGE,
+          tangleRuntime:
+            runtime === 'docker' || runtime === 'firecracker'
+              ? runtime
+              : undefined,
+          tangleTimeoutMs,
+          tangleRegistryUsername: resolvedEnv.TANGLE_SANDBOX_REGISTRY_USERNAME,
+          tangleRegistryPassword: resolvedEnv.TANGLE_SANDBOX_REGISTRY_PASSWORD,
           localTarballPath: this.localWorkerReleasePath,
         });
         return;

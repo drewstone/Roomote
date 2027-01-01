@@ -1324,6 +1324,9 @@ importers:
       '@roomote/types':
         specifier: workspace:^
         version: link:../types
+      '@tangle-network/sandbox':
+        specifier: 1.0.1140
+        version: 1.0.1140
       e2b:
         specifier: ^2.31.0
         version: 2.31.0(patch_hash=0b6fbc0339659b9e68be32e5bbc517c5b14303389b225571bbf9d158baffb42c)
@@ -3406,6 +3409,10 @@ packages:
 
   '@noble/hashes@2.2.0':
     resolution: {integrity: sha512-IYqDGiTXab6FniAgnSdZwgWbomxpy9FtYvLKs7wCUs2a8RkITG+DFGO1DM9cr+E3/RgADRpFjrKVaJ1z6sjtEg==}
+    engines: {node: '>= 20.19.0'}
+
+  '@noble/hashes@2.4.0':
+    resolution: {integrity: sha512-X5XaVWZIBCT7HHZGm5I7ZQXDwLG+bGXuSrMQAW+7Zvl87h1kmc1ZB1VSRJcpUfoUrGQp4Fkoxm5kZ+Ms+aW+eA==}
     engines: {node: '>= 20.19.0'}
 
   '@nodable/entities@3.1.0':
@@ -6168,6 +6175,40 @@ packages:
 
   '@tailwindcss/postcss@4.3.1':
     resolution: {integrity: sha512-dNJuNbdEJT/SWRuXTYP1WSamelsz3ztkUsdtWQPjrexysrTpaEPM40P/71knXiXLYEojqPOEGitVLLpPMS5T6A==}
+
+  '@tangle-network/agent-core@1.0.7':
+    resolution: {integrity: sha512-gtmU++oq+9I8OHGUFDa4lAA4MPd8rvEM7tbTRYR/hiuVcqRj7Co7kvaY39pM0UjR6ngMXGWDHFCpXCYqGDtUNw==}
+    peerDependencies:
+      '@modelcontextprotocol/sdk': '*'
+    peerDependenciesMeta:
+      '@modelcontextprotocol/sdk':
+        optional: true
+
+  '@tangle-network/agent-interface@5.10.64':
+    resolution: {integrity: sha512-b40C7TpnV7RC8acR0Z+n/3TXLw9GO0AL4BtQ8VMIXQbHJ0t0ZJhR5xpYsXfHN+Q+7wwkMtgEfLDp3Xs7iFEDGg==}
+
+  '@tangle-network/agent-trace-contract@2.2.2':
+    resolution: {integrity: sha512-46CGFTHw1E+Fvykjdf3tS0ysQugv+DdM9TptHjALVeFzO+Z4Baiw6XWJLYiP3fx/UEk3QCIiITD1qoPi8XfgkA==}
+
+  '@tangle-network/sandbox@1.0.1140':
+    resolution: {integrity: sha512-wjUeR59EiCxMjwvsIOkDDLH5rg0NmlLG8UGNqnpXe2MxY6SQixWj2qL+4v1VzYyGMR53WyWWhlOvi6xzJXgROA==}
+    peerDependencies:
+      '@mastra/core': '*'
+      '@modelcontextprotocol/sdk': '*'
+      ai: '*'
+      openai: '*'
+      viem: '*'
+    peerDependenciesMeta:
+      '@mastra/core':
+        optional: true
+      '@modelcontextprotocol/sdk':
+        optional: true
+      ai:
+        optional: true
+      openai:
+        optional: true
+      viem:
+        optional: true
 
   '@tanstack/query-core@5.90.20':
     resolution: {integrity: sha512-OMD2HLpNouXEfZJWcKeVKUgQ5n+n3A2JFmBaScpNDUqSrQSjiveC7dKMe53uJUg1nDG16ttFPz2xfilz6i2uVg==}
@@ -11265,6 +11306,15 @@ packages:
   spawndamnit@3.0.1:
     resolution: {integrity: sha512-MmnduQUuHCoFckZoWnXsTg7JaiLBJrKFj9UI2MbRPGaJeVpsLcVBu6P/IGZovziM/YBsellCmsprgNA+w0CzVg==}
 
+  spdx-exceptions@2.5.0:
+    resolution: {integrity: sha512-PiU42r+xO4UbUS1buo3LPJkjlO7430Xn5SVAhdpzzsPHsjbYVflnnFdATgabnLude+Cqu25p6N+g2lw/PFsa4w==}
+
+  spdx-expression-parse@5.0.0:
+    resolution: {integrity: sha512-vngmw3Rgn+o2arXNbnZaj5UtOEBuWBfvaI+Wc8GFfykIhA5/vdK9/Sp/XkLv63dykz2rxKDvKEHupF5P0FORcQ==}
+
+  spdx-license-ids@3.0.24:
+    resolution: {integrity: sha512-cLS9TtWkIQFyLkJ3/5aFQAOHOSKTlOs/7WDut/XPSdjom1fJhUdkepeJAKXa9Y05+FabHd0sti+Et559vDtkpQ==}
+
   split-ca@1.0.1:
     resolution: {integrity: sha512-Q5thBSxp5t8WPTTJQS59LrGqOZqOsrhDGDVm8azCqIBjSBd7nd9o2PM+mDulQQkh8h//4U6hFZnc/mul8t5pWQ==}
 
@@ -14324,6 +14374,8 @@ snapshots:
 
   '@noble/hashes@2.2.0': {}
 
+  '@noble/hashes@2.4.0': {}
+
   '@nodable/entities@3.1.0': {}
 
   '@nodelib/fs.scandir@2.1.5':
@@ -16975,6 +17027,29 @@ snapshots:
       '@tailwindcss/oxide': 4.3.1
       postcss: 8.5.23
       tailwindcss: 4.3.1
+
+  '@tangle-network/agent-core@1.0.7':
+    dependencies:
+      '@tangle-network/agent-interface': 5.10.64
+      '@tangle-network/agent-trace-contract': 2.2.2
+      zod: 4.6.7
+
+  '@tangle-network/agent-interface@5.10.64':
+    dependencies:
+      '@noble/hashes': 2.4.0
+      spdx-expression-parse: 5.0.0
+      zod: 4.6.7
+
+  '@tangle-network/agent-trace-contract@2.2.2': {}
+
+  '@tangle-network/sandbox@1.0.1140':
+    dependencies:
+      '@tangle-network/agent-core': 1.0.7
+      '@tangle-network/agent-interface': 5.10.64
+      '@tangle-network/agent-trace-contract': 2.2.2
+      zod: 4.6.7
+    optionalDependencies:
+      undici: 7.30.1
 
   '@tanstack/query-core@5.90.20': {}
 
@@ -23049,6 +23124,15 @@ snapshots:
     dependencies:
       cross-spawn: 7.1.2
       signal-exit: 4.1.0
+
+  spdx-exceptions@2.5.0: {}
+
+  spdx-expression-parse@5.0.0:
+    dependencies:
+      spdx-exceptions: 2.5.0
+      spdx-license-ids: 3.0.24
+
+  spdx-license-ids@3.0.24: {}
 
   split-ca@1.0.1: {}
 

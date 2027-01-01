@@ -38,6 +38,7 @@
     "@roomote/env": "workspace:^",
     "@roomote/types": "workspace:^",
     "@azure/identity": "^4.13.1",
+    "@tangle-network/sandbox": "1.0.1140",
     "e2b": "^2.31.0",
     "jsonwebtoken": "^9.0.3",
     "lru-cache": "^11.2.6",

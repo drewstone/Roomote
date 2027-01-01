@@ -48,6 +48,14 @@ const COMPUTE_CREDENTIALS_HINTS: Partial<
     },
     '.',
   ],
+  tangle: [
+    'Create a Sandbox API key from the ',
+    {
+      label: 'Tangle keys page',
+      href: 'https://id.tangle.tools/app/keys',
+    },
+    '.',
+  ],
 };
 
 export function getComputeCredentialsHint(

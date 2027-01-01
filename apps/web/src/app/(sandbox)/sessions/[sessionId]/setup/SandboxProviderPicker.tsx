@@ -16,6 +16,7 @@ const BRAND_ICON_BY_PROVIDER = {
   blaxel: 'blaxel',
   box: 'box-sandbox',
   azure: 'azure',
+  tangle: 'tangle',
   roomote: 'roomote',
 } satisfies Record<ComputeProvider, string>;
 

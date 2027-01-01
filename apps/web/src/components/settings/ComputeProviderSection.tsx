@@ -54,6 +54,7 @@ const BRAND_ICON_BY_PROVIDER: Record<ComputeProvider, string> = {
   blaxel: 'blaxel',
   box: 'box-sandbox',
   azure: 'azure',
+  tangle: 'tangle',
   roomote: 'roomote',
 };
 

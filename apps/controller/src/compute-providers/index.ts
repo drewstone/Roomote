@@ -9,3 +9,4 @@ export { spawnE2bWorker } from './spawn-e2b-worker';
 export { spawnBlaxelWorker } from './spawn-blaxel-worker';
 export { spawnBoxWorker } from './spawn-box-worker';
 export { spawnAzureWorker } from './spawn-azure-worker';
+export { spawnTangleWorker } from './spawn-tangle-worker';

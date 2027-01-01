@@ -15,7 +15,8 @@ export type WorkerComputeProviderLabel =
   | 'e2b'
   | 'blaxel'
   | 'box'
-  | 'azure';
+  | 'azure'
+  | 'tangle';
 
 export type WorkerComputeProviderFingerprintKind = 'base-image' | 'runtime';
 
@@ -30,6 +31,7 @@ export function getWorkerComputeProviderLabel(
     case 'blaxel':
     case 'box':
     case 'azure':
+    case 'tangle':
       return provider;
     // Roomote Cloud workers run inside Modal sandboxes, so worker-side
     // runtime handling (cgroup layout, usage polling) must match Modal.

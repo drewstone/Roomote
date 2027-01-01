@@ -1,0 +1,69 @@
+---
+title: Tangle
+icon: '/logo/integrations/tangle.svg'
+description: Run Roomote tasks in Tangle sandboxes.
+---
+
+Tangle is a hosted sandbox provider. Roomote creates a sandbox through the
+Tangle Sandbox API, installs the Roomote worker, exposes task ports through
+Tangle preview links, and can stop or snapshot the sandbox for later resume.
+
+## When to use Tangle
+
+Use Tangle when task work should run outside the Roomote host and you want
+API-key setup against Tangle Sandbox (`https://sandbox.tangle.tools`).
+
+## Configuration
+
+Create a Sandbox API key from
+[id.tangle.tools](https://id.tangle.tools/app/keys), then add Tangle from
+**Settings > Sandboxes** or provide:
+
+```sh
+TANGLE_API_KEY=sk-tan-...
+```
+
+Optional settings:
+
+```sh
+# Defaults to https://sandbox.tangle.tools
+TANGLE_SANDBOX_BASE_URL=https://sandbox.tangle.tools
+# Catalog environment, template, or image reference. Defaults to universal.
+TANGLE_SANDBOX_IMAGE=universal
+# docker or firecracker. Defaults to firecracker so nested Docker can run.
+TANGLE_SANDBOX_RUNTIME=firecracker
+TANGLE_SANDBOX_TIMEOUT_MS=...
+TANGLE_SANDBOX_REGISTRY_USERNAME=...
+TANGLE_SANDBOX_REGISTRY_PASSWORD=...
+TANGLE_STANDBY_MAX_COUNT=25
+TANGLE_STANDBY_MAX_AGE_HOURS=168
+```
+
+Roomote creates sandboxes with `agent: false`, so Tangle does not provision
+its own coding agent. The Roomote worker is installed from the shared worker
+release archive after the sandbox starts.
+
+Firecracker image references must be pinned as `repository@sha256:<digest>`
+when `TANGLE_SANDBOX_IMAGE` is a custom image. See the Tangle docs for
+[templates and images](https://docs.tangle.tools/sandbox/templates-gallery).
+
+{/* TODO: Confirm with a live Tangle account that the default `universal`
+environment accepts `runtime: firecracker`. Roomote does not yet auto-build a
+Tangle worker image the way it does for Blaxel; it installs the shared worker
+release archive after create. */}
+
+## Verify setup
+
+1. Save the API key.
+2. Select Tangle as the default sandbox provider.
+3. Start a small task and confirm logs reach the task view.
+4. Start a web app and verify its preview link.
+
+## Common issues
+
+- **Authentication fails.** Confirm `TANGLE_API_KEY` is a Sandbox key
+  (`sk-tan-...`) and the account has prepaid credit.
+- **A custom Firecracker image is refused.** Pin the image by digest and
+  confirm the catalog lists Firecracker for that image.
+- **A preview has no URL.** Confirm the process listens on `0.0.0.0` and
+  that the requested port is not 8080, which Tangle reserves.

@@ -89,24 +89,29 @@ describe('controller-owned Credential egress lifecycle', () => {
     ).toBe(true);
     expect(deps.client!.register).not.toHaveBeenCalled();
   });
-  it.each(['docker', 'daytona', 'e2b', 'blaxel', 'box', 'azure'] as const)(
-    'registers %s runs through the API proxy',
-    async (provider) => {
-      const deps = dependencies();
-      const result = await new CredentialEgressLifecycle(deps).register({
-        taskRun: { id: 1, taskId: 'task1' },
-        provider,
-        resume: false,
-      });
-      expect(result).toMatchObject({
-        status: 'registered',
-        workload: registration,
-      });
-      expect(deps.client!.register).toHaveBeenCalledWith(
-        expect.objectContaining({ runId: 1, provider }),
-      );
-    },
-  );
+  it.each([
+    'docker',
+    'daytona',
+    'e2b',
+    'blaxel',
+    'box',
+    'azure',
+    'tangle',
+  ] as const)('registers %s runs through the API proxy', async (provider) => {
+    const deps = dependencies();
+    const result = await new CredentialEgressLifecycle(deps).register({
+      taskRun: { id: 1, taskId: 'task1' },
+      provider,
+      resume: false,
+    });
+    expect(result).toMatchObject({
+      status: 'registered',
+      workload: registration,
+    });
+    expect(deps.client!.register).toHaveBeenCalledWith(
+      expect.objectContaining({ runId: 1, provider }),
+    );
+  });
 
   it('splits substitutes into scoped token env and a nonsecret manifest', () => {
     const { tokens, manifest } = buildCredentialEgressServiceTokenEnv(
@@ -178,6 +183,7 @@ describe('controller-owned Credential egress lifecycle', () => {
     'blaxel',
     'box',
     'azure',
+    'tangle',
   ] as const)(
     'plans API-proxy admission for %s launches and rotates on resume',
     async (provider) => {

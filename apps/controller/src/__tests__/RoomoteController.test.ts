@@ -114,6 +114,7 @@ vi.mock('../compute-providers', () => ({
   spawnModalWorker: (...args: unknown[]) => mockSpawnModalWorker(...args),
   spawnBlaxelWorker: (...args: unknown[]) => mockSpawnBlaxelWorker(...args),
   spawnBoxWorker: (...args: unknown[]) => mockSpawnBoxWorker(...args),
+  spawnTangleWorker: vi.fn(),
 }));
 
 import { RoomoteController } from '../RoomoteController';

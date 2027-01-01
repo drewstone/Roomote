@@ -261,7 +261,7 @@ manifest changes.
 
 | Env var                              | Required          | Used for                                                                                                                                 |
 | ------------------------------------ | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `DEFAULT_COMPUTE_PROVIDER`           | Optional          | Runtime default sandbox provider when no admin default is saved. Supported values are `docker`, `modal`, `e2b`, `daytona`, `blaxel`, `box`, `azure`, and the deployment-managed `roomote`. |
+| `DEFAULT_COMPUTE_PROVIDER`           | Optional          | Runtime default sandbox provider when no admin default is saved. Supported values are `docker`, `modal`, `e2b`, `daytona`, `blaxel`, `box`, `azure`, `tangle`, and the deployment-managed `roomote`. |
 | `EXCLUDED_COMPUTE_PROVIDERS`         | Optional          | Comma-separated provider IDs to hide or exclude from default selection.                                                                  |
 | `DOCKER_WORKER_IMAGE`                | Optional          | Worker image used by Docker. In production, prefer an immutable registry-qualified tag.                                                  |
 | `ROOMOTE_WORKER_IMAGE_REPO`          | Optional          | Registry repository used to derive the worker image from `RELEASE_VERSION` when `DOCKER_WORKER_IMAGE` is unset.                          |
@@ -315,6 +315,15 @@ manifest changes.
 | `AZURE_SANDBOX_REGISTRY_TOKEN`       | Optional          | Token for pulling a private worker image during disk-image provisioning (GHCR: PAT with `read:packages`).                     |
 | `AZURE_SANDBOX_SIZE`                 | Optional          | Sandbox size override: `XS` (0.25/0.5 GiB/5 GiB disk), `S` (0.5/1 GiB/10 GiB disk), `M` (1/2 GiB/20 GiB), `L` (2/4/40 GiB), `XL` (4/8/80 GiB). When unset, Roomote uses its 4 GiB task allocation. ACA caps memory at cores×2Gi (CPU scales up to fit) and disk at cores×20Gi (clamped).                     |
 | `AZURE_SANDBOX_EGRESS_INSPECTION`    | Optional          | ACA egress TLS inspection override: `Legacy`, `Full`, `Partial`, or `None`. Defaults to `Partial` when unset; configured values are passed to ACA. Use `Full` only with egress rules or transforms because it TLS-resigns all traffic and blocks non-HTTP traffic.                     |
+| `TANGLE_API_KEY`                      | Tangle            | Tangle Sandbox API key. Can also be saved from **Settings > Sandboxes**.                                                                  |
+| `TANGLE_SANDBOX_BASE_URL`             | Optional          | Tangle Sandbox API base URL. Defaults to `https://sandbox.tangle.tools`.                                                                 |
+| `TANGLE_SANDBOX_IMAGE`                | Optional          | Catalog environment, template, or image reference. Defaults to `universal`.                                                              |
+| `TANGLE_SANDBOX_RUNTIME`              | Optional          | `docker` or `firecracker`. Defaults to `firecracker`.                                                                                    |
+| `TANGLE_SANDBOX_TIMEOUT_MS`           | Optional          | Active Tangle sandbox timeout in milliseconds.                                                                                           |
+| `TANGLE_SANDBOX_REGISTRY_USERNAME`    | Optional          | Username for pulling a private `TANGLE_SANDBOX_IMAGE`. Docker runtime only.                                                              |
+| `TANGLE_SANDBOX_REGISTRY_PASSWORD`    | Optional          | Password or token for pulling a private `TANGLE_SANDBOX_IMAGE`.                                                                          |
+| `TANGLE_STANDBY_MAX_COUNT`            | Optional          | Maximum stopped Tangle task sandboxes retained for resume; `0` disables retention.                                                       |
+| `TANGLE_STANDBY_MAX_AGE_HOURS`        | Optional          | Maximum age in hours of a retained Tangle task sandbox.                                                                                  |
 | `WORKER_RELEASE_CHANNEL`             | Optional          | Worker release channel, `stable` or `preview`, for hosted worker release selection.                                                      |
 | `WORKER_RELEASE_VERSION`             | Optional          | Explicit worker release version for hosted worker bootstrap.                                                                             |
 | `LOCAL_SANDBOX_FILES_DIR`            | Local development | Local override for sandbox bootstrap files. Used only by development workflows.                                                          |

@@ -6,3 +6,4 @@ export { E2bClient } from './e2b';
 export { BlaxelClient } from './blaxel';
 export { BoxClient } from './box';
 export { AzureClient } from './azure';
+export { TangleClient } from './tangle';

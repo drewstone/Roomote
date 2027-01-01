@@ -472,7 +472,7 @@ async function collectDeploymentDiagnostics(): Promise<DeploymentDiagnostics> {
         { label: 'Sandbox provider', value: providers.computeProvider },
         {
           label: 'Snapshot support',
-          value: ['daytona', 'e2b', 'modal', 'azure'].includes(
+          value: ['daytona', 'e2b', 'modal', 'azure', 'box', 'tangle'].includes(
             providers.computeProvider,
           )
             ? 'Supported'
