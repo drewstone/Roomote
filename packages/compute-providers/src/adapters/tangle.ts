@@ -523,24 +523,21 @@ export class TangleClient implements ComputeProviderClient {
   ): Promise<Record<string, string>> {
     const domains: Record<string, string> = {};
     for (const port of ports) {
+      // Roomote asks for preview URLs when the sandbox is created, before the
+      // worker or a user app is listening. `create` already returns the public
+      // URL. `waitUntilReady` waits until something answers on 0.0.0.0 and
+      // times out when the port is still empty.
       const link = await raceWithAbort({
         promise: sandbox.previewLinks.create(port),
         signal,
         abortMessage: `Creating Tangle preview for port ${port} was aborted`,
       });
-      const ready = await raceWithAbort({
-        promise: sandbox.previewLinks.waitUntilReady(link.previewId, {
-          signal,
-        }),
-        signal,
-        abortMessage: `Waiting for Tangle preview on port ${port} was aborted`,
-      });
-      if (!ready.url) {
+      if (!link.url) {
         throw new Error(
           `Tangle preview for sandbox ${sandbox.id} port ${port} has no URL`,
         );
       }
-      domains[String(port)] = ready.url;
+      domains[String(port)] = link.url;
     }
     return domains;
   }

@@ -71,11 +71,17 @@ function createSandbox(overrides: Record<string, unknown> = {}) {
       tags: [],
     }),
     previewLinks: {
-      create: vi.fn().mockResolvedValue({ previewId: 'preview-1' }),
-      waitUntilReady: vi.fn().mockResolvedValue({
+      create: vi.fn().mockResolvedValue({
         previewId: 'preview-1',
         url: 'https://sandbox-1-3000.tangle.sh',
       }),
+      waitUntilReady: vi
+        .fn()
+        .mockRejectedValue(
+          new Error(
+            'waitUntilReady should not run before a server is listening',
+          ),
+        ),
     },
     process: {
       spawn: vi.fn().mockResolvedValue(processHandle),
@@ -127,6 +133,8 @@ describe('TangleClient', () => {
       }),
       expect.objectContaining({ signal: undefined }),
     );
+    expect(sandbox.previewLinks.create).toHaveBeenCalledWith(3000);
+    expect(sandbox.previewLinks.waitUntilReady).not.toHaveBeenCalled();
   });
 
   it('runs commands through spawnExact and writes binary files', async () => {

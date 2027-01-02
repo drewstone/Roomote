@@ -43,14 +43,14 @@ Roomote creates sandboxes with `agent: false`, so Tangle does not provision
 its own coding agent. The Roomote worker is installed from the shared worker
 release archive after the sandbox starts.
 
-Firecracker image references must be pinned as `repository@sha256:<digest>`
-when `TANGLE_SANDBOX_IMAGE` is a custom image. See the Tangle docs for
+The public Tangle catalog lists the default `universal` environment with both
+`docker` and `firecracker`. Firecracker image references must be pinned as
+`repository@sha256:<digest>` when `TANGLE_SANDBOX_IMAGE` is a custom image.
+See the Tangle docs for
 [templates and images](https://docs.tangle.tools/sandbox/templates-gallery).
 
-{/* TODO: Confirm with a live Tangle account that the default `universal`
-environment accepts `runtime: firecracker`. Roomote does not yet auto-build a
-Tangle worker image the way it does for Blaxel; it installs the shared worker
-release archive after create. */}
+Roomote does not yet auto-build a Tangle worker image. It installs the shared
+worker release archive after create.
 
 ## Verify setup
 
@@ -66,4 +66,6 @@ release archive after create. */}
 - **A custom Firecracker image is refused.** Pin the image by digest and
   confirm the catalog lists Firecracker for that image.
 - **A preview has no URL.** Confirm the process listens on `0.0.0.0` and
-  that the requested port is not 8080, which Tangle reserves.
+  that the requested port is not 8080, which Tangle reserves. Roomote
+  allocates the preview URL when the sandbox starts; the link answers after
+  the worker or app is listening.
