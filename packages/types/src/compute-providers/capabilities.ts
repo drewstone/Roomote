@@ -139,6 +139,22 @@ export const BOX_CAPABILITIES: ComputeProviderCapabilities = {
   credentialEgress: 'api_proxy',
 };
 
+export const TANGLE_CAPABILITIES: ComputeProviderCapabilities = {
+  supportsCreateInstance: true,
+  supportsDestroyInstance: true,
+  supportsCommandExecution: true,
+  supportsCommandOutputStreaming: true,
+  supportsCommandOutputLookup: true,
+  supportsSnapshots: true,
+  supportsStandbyResume: true,
+  supportsResume: true,
+  supportsFileWrite: true,
+  // Firecracker sandboxes can run Docker inside the guest. See Tangle docs:
+  // runtime "firecracker" is required to run Docker in the standard sandbox.
+  supportsDockerProjects: true,
+  credentialEgress: 'api_proxy',
+};
+
 export const AZURE_CAPABILITIES: ComputeProviderCapabilities = {
   supportsCreateInstance: true,
   supportsDestroyInstance: true,
@@ -179,6 +195,8 @@ export function getComputeProviderCapabilities(
       return BOX_CAPABILITIES;
     case 'azure':
       return AZURE_CAPABILITIES;
+    case 'tangle':
+      return TANGLE_CAPABILITIES;
     default: {
       const _exhaustive: never = provider;
       throw new Error(`Unsupported provider: ${_exhaustive}`);

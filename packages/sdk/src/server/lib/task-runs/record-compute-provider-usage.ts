@@ -358,6 +358,23 @@ const computeProviderUsagePolicies: Record<
       };
     },
   },
+  tangle: {
+    async deriveUsage(context) {
+      await recordComputeProviderUsageSampleIfPresent({
+        context,
+        provider: 'tangle',
+        source: 'worker_tangle_cgroup_poll',
+      });
+
+      return {
+        activeCpuDurationMs: context.inputActiveCpuDurationMs,
+        observedMemoryMibMilliseconds:
+          context.inputObservedMemoryMibMilliseconds,
+        detailPatch: {},
+        preferredMeasurementSource: 'roomote_observation',
+      };
+    },
+  },
 };
 
 function resolveMeasurementSource(input: {

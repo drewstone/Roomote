@@ -224,6 +224,15 @@ describe('buildSetupComputeStatus', () => {
       'BOX_STANDBY_MAX_COUNT',
       'BOX_STANDBY_MAX_AGE_HOURS',
     ]);
+    expect(infrastructureByProvider.tangle).toEqual([
+      'TANGLE_SANDBOX_BASE_URL',
+      'TANGLE_SANDBOX_IMAGE',
+      'TANGLE_SANDBOX_RUNTIME',
+      'TANGLE_SANDBOX_REGISTRY_USERNAME',
+      'TANGLE_SANDBOX_TIMEOUT_MS',
+      'TANGLE_STANDBY_MAX_COUNT',
+      'TANGLE_STANDBY_MAX_AGE_HOURS',
+    ]);
     expect(infrastructureByProvider.docker).toEqual([
       'DOCKER_STANDBY_MAX_COUNT',
       'DOCKER_STANDBY_MAX_AGE_HOURS',
@@ -307,6 +316,7 @@ describe('buildSetupComputeStatus', () => {
       'daytona',
       'blaxel',
       'box',
+      'tangle',
       'azure',
       'docker',
     ]);
@@ -681,6 +691,9 @@ describe('buildSetupComputeStatus', () => {
       // Azure bakes its sandbox disk image from the worker image during setup,
       // the same provisioning story as Daytona/E2B.
       azure: true,
+      // Tangle needs only its API key and never provisions a setup-time worker
+      // artifact, so infrastructure is always available.
+      tangle: true,
       docker: true,
       // Roomote Cloud credentials are deployment-managed; a worker image
       // alone cannot satisfy them.
@@ -714,6 +727,7 @@ describe('buildSetupComputeStatus', () => {
       blaxel: false,
       box: true,
       azure: false,
+      tangle: true,
       docker: true,
       roomote: false,
     });
@@ -741,6 +755,7 @@ describe('buildSetupComputeStatus', () => {
       blaxel: false,
       box: true,
       azure: false,
+      tangle: true,
       docker: true,
     });
   });
@@ -965,6 +980,7 @@ describe('getDefaultAvailableComputeProvider', () => {
           'blaxel',
           'box',
           'azure',
+          'tangle',
         ]),
         undefined,
         'docker',

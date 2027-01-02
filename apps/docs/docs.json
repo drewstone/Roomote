@@ -163,7 +163,8 @@
               "providers/compute/daytona",
               "providers/compute/docker",
               "providers/compute/e2b",
-              "providers/compute/modal"
+              "providers/compute/modal",
+              "providers/compute/tangle"
             ]
           }
         ]

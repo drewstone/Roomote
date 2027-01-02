@@ -87,6 +87,7 @@ const SANDBOX_PROVIDER_LABELS = {
   blaxel: 'Blaxel',
   box: 'Box',
   azure: 'Azure',
+  tangle: 'Tangle',
   roomote: 'Roomote Cloud',
 } satisfies Record<ComputeProvider, string>;
 
@@ -98,6 +99,7 @@ const SANDBOX_PROVIDER_ICONS = {
   blaxel: CloudIcon,
   box: CloudIcon,
   azure: CloudIcon,
+  tangle: CloudIcon,
   roomote: CloudIcon,
 } satisfies Record<ComputeProvider, typeof CloudIcon>;
 

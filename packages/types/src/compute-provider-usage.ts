@@ -78,6 +78,7 @@ export function resolveConfiguredComputeProviderResources(input: {
     case 'blaxel':
     case 'box':
     case 'azure':
+    case 'tangle':
       return {
         configuredVcpus: null,
         configuredCpuCores: null,

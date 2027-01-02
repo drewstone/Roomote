@@ -434,6 +434,34 @@ export interface BlaxelConfig {
   standbyTtlMs?: number;
 }
 
+export interface TangleConfig {
+  /** Tangle Sandbox API key (`TANGLE_API_KEY`). */
+  apiKey: string;
+  /** Sandbox API base URL (`TANGLE_SANDBOX_BASE_URL`). Defaults to https://sandbox.tangle.tools. */
+  baseUrl?: string;
+  /**
+   * Catalog environment, template, or image reference (`TANGLE_SANDBOX_IMAGE`).
+   * Defaults to `universal`.
+   */
+  image?: string;
+  /** `docker` or `firecracker` (`TANGLE_SANDBOX_RUNTIME`). Defaults to `firecracker`. */
+  runtime?: 'docker' | 'firecracker';
+  /** Maximum sandbox lifetime in milliseconds, mapped to `maxLifetimeSeconds`. */
+  timeoutMs?: number;
+  /** Memory allocation in MiB, mapped to `resources.memoryMB`. */
+  memoryMiB?: number;
+  /** CPU cores, mapped to `resources.cpuCores`. */
+  cpuCores?: number;
+  /** Disk size in GiB, mapped to `resources.diskGB`. Defaults to 20. */
+  diskGB?: number;
+  /** Private registry username for pulling `image` (`TANGLE_SANDBOX_REGISTRY_USERNAME`). */
+  registryUsername?: string;
+  /** Private registry password or token (`TANGLE_SANDBOX_REGISTRY_PASSWORD`). */
+  registryPassword?: string;
+  /** How long a stopped sandbox remains available for task standby resume. */
+  standbyTtlMs?: number;
+}
+
 export interface BoxConfig {
   /** Box API bearer token (`BOX_API_KEY`). */
   apiKey: string;
@@ -488,6 +516,10 @@ export type ComputeProviderFactoryOptions = (
   | {
       provider: 'azure';
       config?: AzureConfig;
+    }
+  | {
+      provider: 'tangle';
+      config?: TangleConfig;
     }
 ) & {
   /**

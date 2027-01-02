@@ -10,6 +10,7 @@ const {
   blaxelClientMock,
   boxClientMock,
   azureClientMock,
+  tangleClientMock,
   dockerCapabilities,
   daytonaCapabilities,
   e2bCapabilities,
@@ -23,6 +24,7 @@ const {
   blaxelClientMock: vi.fn(),
   boxClientMock: vi.fn(),
   azureClientMock: vi.fn(),
+  tangleClientMock: vi.fn(),
   dockerCapabilities: {
     snapshots: false,
     detachedCommands: false,
@@ -54,6 +56,7 @@ vi.mock('../adapters', () => ({
   BlaxelClient: blaxelClientMock,
   BoxClient: boxClientMock,
   AzureClient: azureClientMock,
+  TangleClient: tangleClientMock,
   DOCKER_CAPABILITIES: dockerCapabilities,
   DAYTONA_CAPABILITIES: daytonaCapabilities,
   E2B_CAPABILITIES: e2bCapabilities,
@@ -693,6 +696,26 @@ describe('createComputeProviderClient', () => {
       timeoutMs: 3600000,
       machineType: 'large',
     });
+  });
+
+  it('resolves Tangle credentials from env and defaults the sandbox image', () => {
+    createComputeProviderClient({
+      provider: 'tangle',
+      envFallback: {
+        TANGLE_API_KEY: 'sk-tan-test',
+        TANGLE_SANDBOX_RUNTIME: 'firecracker',
+      },
+    });
+    expect(tangleClientMock).toHaveBeenLastCalledWith({
+      apiKey: 'sk-tan-test',
+      runtime: 'firecracker',
+    });
+  });
+
+  it('requires the Tangle API key', () => {
+    expect(() =>
+      createComputeProviderClient({ provider: 'tangle', envFallback: {} }),
+    ).toThrow('Missing TANGLE_API_KEY');
   });
 
   it('requires only Box API credentials and uses the adapter default base URL', () => {

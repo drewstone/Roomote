@@ -16,6 +16,7 @@ import type {
   DaytonaConfig,
   E2bConfig,
   ModalConfig,
+  TangleConfig,
 } from './types';
 import { assertDefined } from './errors';
 import {
@@ -27,6 +28,7 @@ import {
   BlaxelClient,
   BoxClient,
   AzureClient,
+  TangleClient,
 } from './adapters';
 
 const MODAL_DEFAULT_MEMORY_LIMIT_MIB = SANDBOX_DEFAULT_MEMORY_MIB * 2;
@@ -470,6 +472,54 @@ export function createComputeProviderClient(
       return new AzureClient(config);
     }
 
+    case 'tangle': {
+      const apiKey = options.config?.apiKey ?? envValue('TANGLE_API_KEY');
+      const baseUrl =
+        options.config?.baseUrl ?? envValue('TANGLE_SANDBOX_BASE_URL');
+      const image = options.config?.image ?? envValue('TANGLE_SANDBOX_IMAGE');
+      const runtime = parseTangleRuntime(
+        options.config?.runtime ?? envValue('TANGLE_SANDBOX_RUNTIME'),
+      );
+      const timeoutMs = parseOptionalPositiveNumber(
+        envValue('TANGLE_SANDBOX_TIMEOUT_MS'),
+        'TANGLE_SANDBOX_TIMEOUT_MS',
+      );
+      const registryUsername =
+        options.config?.registryUsername ??
+        envValue('TANGLE_SANDBOX_REGISTRY_USERNAME');
+      const registryPassword =
+        options.config?.registryPassword ??
+        envValue('TANGLE_SANDBOX_REGISTRY_PASSWORD');
+      const standbyMaxAgeHours = Number(
+        envValue('TANGLE_STANDBY_MAX_AGE_HOURS'),
+      );
+
+      assertDefined(apiKey, 'Missing TANGLE_API_KEY');
+
+      const config: TangleConfig = {
+        ...(options.config ?? {}),
+        apiKey,
+        ...(options.config?.baseUrl === undefined && baseUrl
+          ? { baseUrl }
+          : {}),
+        ...(options.config?.image === undefined && image ? { image } : {}),
+        ...(options.config?.runtime === undefined && runtime
+          ? { runtime }
+          : {}),
+        ...(options.config?.timeoutMs === undefined && timeoutMs !== undefined
+          ? { timeoutMs }
+          : {}),
+        ...(registryUsername ? { registryUsername } : {}),
+        ...(registryPassword ? { registryPassword } : {}),
+        ...(options.config?.standbyTtlMs === undefined &&
+        Number.isFinite(standbyMaxAgeHours) &&
+        standbyMaxAgeHours > 0
+          ? { standbyTtlMs: standbyMaxAgeHours * 60 * 60 * 1_000 }
+          : {}),
+      };
+      return new TangleClient(config);
+    }
+
     default: {
       const _exhaustive: never = options;
       throw new Error(`Unsupported provider: ${String(_exhaustive)}`);
@@ -484,6 +534,26 @@ function parsePositiveNumber(value: string | undefined): number | undefined {
     throw new Error('BOX_TIMEOUT_MS must be a positive number');
   }
   return parsed;
+}
+
+function parseOptionalPositiveNumber(
+  value: string | undefined,
+  name: string,
+): number | undefined {
+  if (value === undefined) return undefined;
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed) || parsed <= 0) {
+    throw new Error(`${name} must be a positive number`);
+  }
+  return parsed;
+}
+
+function parseTangleRuntime(
+  value: string | undefined,
+): TangleConfig['runtime'] {
+  if (value === undefined) return undefined;
+  if (value === 'docker' || value === 'firecracker') return value;
+  throw new Error('TANGLE_SANDBOX_RUNTIME must be one of: docker, firecracker');
 }
 
 function parseBoxMachineType(

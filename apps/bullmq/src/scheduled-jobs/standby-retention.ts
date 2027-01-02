@@ -14,7 +14,13 @@ import { activeRunStatuses, type RunStatus } from '@roomote/types';
 
 const LOG_PREFIX = '[standbyRetention]';
 const MS_PER_HOUR = 60 * 60 * 1_000;
-const STANDBY_PROVIDERS = ['docker', 'blaxel', 'box', 'azure'] as const;
+const STANDBY_PROVIDERS = [
+  'docker',
+  'blaxel',
+  'box',
+  'azure',
+  'tangle',
+] as const;
 
 // Providers whose retained handles are live instances that can (and must) be
 // re-suspended when found Running with no managing run.
@@ -50,6 +56,7 @@ const DEFAULT_POLICY = {
   box: { maxCount: 25, maxAgeHours: 168 },
   // Suspended ACA sandboxes cost almost nothing, so azure retention is generous.
   azure: { maxCount: 50, maxAgeHours: 720 },
+  tangle: { maxCount: 25, maxAgeHours: 168 },
 } as const;
 
 function parsePolicyInteger(
@@ -106,6 +113,13 @@ async function createClient(provider: StandbyProvider) {
     return createComputeProviderClient({
       provider: 'box',
       envFallback: await resolveComputeProviderEnvValues('box'),
+    });
+  }
+
+  if (provider === 'tangle') {
+    return createComputeProviderClient({
+      provider: 'tangle',
+      envFallback: await resolveComputeProviderEnvValues('tangle'),
     });
   }
 

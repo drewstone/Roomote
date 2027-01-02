@@ -15,6 +15,7 @@ export const computeProviders = [
   'box',
   'roomote',
   'azure',
+  'tangle',
 ] as const;
 
 export type ComputeProvider = (typeof computeProviders)[number];
@@ -30,6 +31,7 @@ export const snapshotCapableComputeProviders = [
   'roomote',
   'azure',
   'box',
+  'tangle',
 ] as const satisfies readonly ComputeProvider[];
 
 /**
@@ -42,6 +44,7 @@ export const standbyResumeCapableComputeProviders = [
   'blaxel',
   'box',
   'azure',
+  'tangle',
 ] as const satisfies readonly ComputeProvider[];
 
 /**
@@ -54,6 +57,7 @@ export const sleepCheckManagedComputeProviders = [
   'docker',
   'blaxel',
   'box',
+  'tangle',
 ] as const satisfies readonly ComputeProvider[];
 
 export const isComputeProvider = (
@@ -163,6 +167,11 @@ export const AZURE_WORKER_RUNTIME_PATHS: RuntimePathsWithoutEnvironment =
     ...SANDBOX_WORKER_RUNTIME_PATHS,
   });
 
+export const TANGLE_WORKER_RUNTIME_PATHS: RuntimePathsWithoutEnvironment =
+  Object.freeze({
+    ...SANDBOX_WORKER_RUNTIME_PATHS,
+  });
+
 export const LOCAL_WORKER_RUNTIME_PATHS: RuntimePathsWithoutEnvironment =
   Object.freeze({
     ...SANDBOX_WORKER_RUNTIME_PATHS,
@@ -181,6 +190,7 @@ const RUNTIME_PATHS_BY_ENVIRONMENT: Record<
   box: BOX_WORKER_RUNTIME_PATHS,
   roomote: MODAL_WORKER_RUNTIME_PATHS,
   azure: AZURE_WORKER_RUNTIME_PATHS,
+  tangle: TANGLE_WORKER_RUNTIME_PATHS,
   local: LOCAL_WORKER_RUNTIME_PATHS,
 };
 

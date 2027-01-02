@@ -204,6 +204,8 @@ function buildSleepCheckClient(
       return createComputeProviderClient({ provider: 'box', envFallback });
     case 'azure':
       return createComputeProviderClient({ provider: 'azure', envFallback });
+    case 'tangle':
+      return createComputeProviderClient({ provider: 'tangle', envFallback });
     case 'docker':
       return createComputeProviderClient({ provider: 'docker' });
     default:

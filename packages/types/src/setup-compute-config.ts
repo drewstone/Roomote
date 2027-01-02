@@ -581,6 +581,94 @@ export const SETUP_COMPUTE_PROVIDER_CATALOG = [
     ],
   },
   {
+    provider: 'tangle',
+    label: 'Tangle',
+    description:
+      'Hosted Tangle sandboxes with API-key setup, snapshots, preview links, and same-sandbox standby resume.',
+    supportsSnapshots: true,
+    fields: [
+      {
+        envVarName: 'TANGLE_API_KEY',
+        label: 'Tangle API Key',
+        secret: true,
+        category: 'credential',
+      },
+      {
+        envVarName: 'TANGLE_SANDBOX_BASE_URL',
+        label: 'Tangle Sandbox API URL',
+        required: false,
+        category: 'infrastructure',
+        advanced: true,
+        helpText: 'Leave blank to use https://sandbox.tangle.tools.',
+      },
+      {
+        envVarName: 'TANGLE_SANDBOX_IMAGE',
+        label: 'Sandbox image',
+        required: false,
+        category: 'infrastructure',
+        advanced: true,
+        helpText:
+          'Catalog environment, template, or image reference. Defaults to universal.',
+      },
+      {
+        envVarName: 'TANGLE_SANDBOX_RUNTIME',
+        label: 'Runtime',
+        required: false,
+        category: 'infrastructure',
+        advanced: true,
+        input: {
+          type: 'select',
+          options: [
+            { value: 'firecracker', label: 'Firecracker' },
+            { value: 'docker', label: 'Docker' },
+          ],
+          placeholder: 'Firecracker',
+        },
+      },
+      {
+        envVarName: 'TANGLE_SANDBOX_REGISTRY_USERNAME',
+        label: 'Registry username',
+        required: false,
+        category: 'infrastructure',
+        advanced: true,
+        helpText:
+          'Used only when TANGLE_SANDBOX_IMAGE is a private image. Docker runtime only.',
+      },
+      {
+        envVarName: 'TANGLE_SANDBOX_REGISTRY_PASSWORD',
+        label: 'Registry password',
+        required: false,
+        secret: true,
+        category: 'credential',
+      },
+      {
+        envVarName: 'TANGLE_SANDBOX_TIMEOUT_MS',
+        label: 'Active timeout (milliseconds)',
+        required: false,
+        category: 'infrastructure',
+        advanced: true,
+        input: { type: 'number', min: 1, step: 1 },
+      },
+      {
+        envVarName: 'TANGLE_STANDBY_MAX_COUNT',
+        label: 'Maximum retained tasks',
+        required: false,
+        category: 'infrastructure',
+        advanced: true,
+        input: { type: 'number', min: 0, step: 1 },
+        helpText: 'Set to 0 to disable standby retention.',
+      },
+      {
+        envVarName: 'TANGLE_STANDBY_MAX_AGE_HOURS',
+        label: 'Retention period (hours)',
+        required: false,
+        category: 'infrastructure',
+        advanced: true,
+        input: { type: 'number', min: 1 },
+      },
+    ],
+  },
+  {
     provider: 'azure',
     label: 'Azure Container Apps',
     description:

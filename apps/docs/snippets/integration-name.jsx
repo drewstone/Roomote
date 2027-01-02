@@ -6,6 +6,7 @@ export function IntegrationName({ href, icon, name }) {
     blaxel: '/logo/integrations/blaxel.svg',
     box: '/logo/integrations/box.svg',
     azure: '/logo/integrations/azure.svg',
+    tangle: '/logo/integrations/tangle.svg',
     granola: '/logo/integrations/granola.svg',
     exa: '/logo/integrations/exa.svg',
     agentmail: '/logo/integrations/agentmail.svg',

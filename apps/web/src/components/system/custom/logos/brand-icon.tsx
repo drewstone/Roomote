@@ -231,6 +231,35 @@ function BoxSandboxIcon({
   );
 }
 
+function TangleIcon({
+  name,
+  className,
+  isDecorative,
+}: {
+  name: string;
+  className?: string;
+  isDecorative: boolean;
+}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      role={isDecorative ? undefined : 'img'}
+      aria-hidden={isDecorative || undefined}
+      aria-label={isDecorative ? undefined : name}
+      focusable="false"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z" />
+      <path d="M12 12v8" />
+      <path d="m4 8.5 8 3.5 8-3.5" />
+    </svg>
+  );
+}
+
 function SupermemoryIcon({
   name,
   className,
@@ -751,6 +780,16 @@ export function BrandIcon({ icon, name, className }: BrandIconProps) {
   if (icon === 'box-sandbox') {
     return (
       <BoxSandboxIcon
+        name={name}
+        className={className}
+        isDecorative={isDecorative}
+      />
+    );
+  }
+
+  if (icon === 'tangle') {
+    return (
+      <TangleIcon
         name={name}
         className={className}
         isDecorative={isDecorative}

@@ -22,6 +22,7 @@ describe('compute provider capabilities', () => {
       ['blaxel', 'provider'],
       ['box', 'provider'],
       ['azure', 'provider'],
+      ['tangle', 'provider'],
     ] as const) {
       expect(getComputeProviderCommandOutputSource(provider)).toBe(source);
     }
@@ -36,11 +37,31 @@ describe('compute provider capabilities', () => {
       'blaxel',
       'box',
       'roomote',
+      'tangle',
     ] as const) {
       expect(
         getComputeProviderCapabilities(provider).supportsDockerProjects,
       ).toBe(true);
     }
+  });
+
+  it('classifies Tangle as snapshot-capable and standby-resumable', () => {
+    expect(getComputeProviderCapabilities('tangle')).toMatchObject({
+      supportsCreateInstance: true,
+      supportsDestroyInstance: true,
+      supportsCommandExecution: true,
+      supportsCommandOutputStreaming: true,
+      supportsCommandOutputLookup: true,
+      supportsFileWrite: true,
+      supportsStandbyResume: true,
+      supportsResume: true,
+      supportsDockerProjects: true,
+      supportsSnapshots: true,
+    });
+    expect(standbyResumeCapableComputeProviders).toContain('tangle');
+    expect(sleepCheckManagedComputeProviders).toContain('tangle');
+    expect(snapshotCapableComputeProviders).toContain('tangle');
+    expect(getWorkerComputeProviderLabel('tangle')).toBe('tangle');
   });
 
   it('classifies Box as standby-resumable with template snapshots', () => {
